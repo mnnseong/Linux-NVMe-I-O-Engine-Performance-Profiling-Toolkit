@@ -1,0 +1,24 @@
+[global]
+filename=trtype=PCIe traddr=0000.03.00.0 ns=1
+ioengine=spdk
+filesize=64G
+direct=1
+
+[seq_write]
+rw=write
+bs=128k
+iodepth=64
+thread=1
+runtime=600
+time_based=1
+stonewall
+
+[rnd_read]
+rw=randread
+bs=4k
+iodepth=64
+thread=4
+runtime=600
+time_based=1
+stonewall
+
